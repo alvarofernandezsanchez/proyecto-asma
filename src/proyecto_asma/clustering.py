@@ -20,7 +20,7 @@ def preparar_clustering(df: pd.DataFrame) -> pd.DataFrame:
 def clustering(df: pd.DataFrame, n_clusters: int = 3) -> pd.DataFrame:
     logger.info("Realizando clustering con %d clusters sobre %d filas.", n_clusters, len(df))
     df_cleaned = preparar_clustering(df)
-    kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+    kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
     df['cluster'] = kmeans.fit_predict(df_cleaned)
     silhouette = silhouette_score(df_cleaned, df['cluster'])
     logger.info(f"Clustering completado. Silhouette: {silhouette:.2f}.")
