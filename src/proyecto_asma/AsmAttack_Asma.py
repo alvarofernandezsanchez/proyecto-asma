@@ -40,7 +40,7 @@ def sql_insert(df: pd.DataFrame):
     conexion, cursor = connect_to_database()
     insert_sql(conexion, cursor, df)
     
-def pipeline(enfermedad: str, n_clusters: int = 3, loaded: bool = True):
+def pipeline(enfermedad: str, n_clusters: int = 3, loaded: bool = False):
     logger.info("Iniciando pipeline. Enfermedad: %s, clusters: %d, datos cargados: %s.", enfermedad, n_clusters, loaded)
     if not loaded:
         df_completo = get_datos_completos(enfermedad)

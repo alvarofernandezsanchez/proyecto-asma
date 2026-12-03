@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 import io
 
-URL = "https://www.sanidad.gob.es/profesionales/nomenclator.do?metodo=nomenclatorExcel"
+URL = "https://www.sanidad.gob.es/farmacia/nomenclator.do?metodo=nomenclatorExcel"
 
 COLUMNAS = [
     "Código Nacional",
